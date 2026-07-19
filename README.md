@@ -4,7 +4,7 @@
 
 ## Module Checklist
 
-## Video Overview
+### Video Overview
 
 - Introduction to Operating Systems
 - Introduction to Virtual Machines (VM Part 1)
@@ -114,22 +114,25 @@ flowchart TD
     Root --> Tmp["/tmp"]
     Root --> Boot["/boot"]
     Root --> Dev["/dev"]
+    Root --> Media["/media"]
+    Root --> Mnt["/mnt"]
 
-    Home --> Usuario1["/unuraio1"]
-    Home --> Usuario2["/usuario2"]
-    Usuario1 --> Documents["Documents"]
-    Usuario1 --> Downloads["Downloads"]
+    Home --> User1["/home/user1"]
+    Home --> User2["/home/user2"]
+    User1 --> Documents["/home/user1/Documents"]
+    User1 --> Downloads["/home/user1/Downloads"]
 
-    Usr --> UsrBin["/bin"]
-    Usr --> UsrLib["/lib"]
-    Usr --> UsrLocal["/local"]
-    UsrLocal --> LocalBin["/bin"]
-    UsrLocal --> LocalSbin["/sbin"]
-    UsrLocal --> LocalLib["/lib"]
+    Usr --> UsrBin["/usr/bin"]
+    Usr --> UsrLib["/usr/lib"]
+    Usr --> UsrLocal["/usr/local"]
 
-    Var --> Log["/log"]
-    Var --> Www["/www"]
-    Log --> Syslog["syslog"]
+    UsrLocal --> LocalBin["/usr/local/bin"]
+    UsrLocal --> LocalSbin["/usr/local/sbin"]
+    UsrLocal --> LocalLib["/usr/local/lib"]
+
+    Var --> VarLog["/var/log"]
+    Var --> VarWww["/var/www"]
+    VarLog --> Syslog["/var/log/syslog"]
 ```
 
 - **`/` (Root):** Is the root of all system, everything start here.
@@ -201,9 +204,9 @@ The terminal serves as the primary interface for instructing the operating syste
 - **`pwd`:** Print Working Directory; displays your current directory/location.
 - **`ls`:** List files and directories in the current folder.
 - **`ls -R` (list recursive):** List recursively; displays all files and folders, including those within subdirectories.
-- **`la -a`:** List all; shows all files, including hidden ones (files starting with a dot).
+- **`ls -a`:** List all; shows all files, including hidden ones (files starting with a dot).
 - **`cd [directory]`:** Change directory; navigates to the specified folder.
-- **`cd..`:** Moves one directory level up.
+- **`cd ..`:** Moves one directory level up.
 - **`cd [absolute path]`:** Moves to any location by providing the full path starting from root (`/`).
 - **`mkdir`:** Make directory; creates a new folder; `mkdir [name folder]`.
 - **`touch [filename]`:** Creates a blank file. (Note: `touch` primarily updates a file's timestamp, but creates the file if it does not exist).
@@ -270,7 +273,8 @@ A software package is a compressed archive containing all the files an applicati
 
 **APT** is the default package manager for Debian-based distributions like Ubuntu. It uses the command-line interface to interact with the system's software repositories.
 
-Note: Most installation and removal commands require elevated privileges using `sudo`.
+> [!NOTE]
+> Most installation and removal commands require elevated privileges using `sudo`.
 
 **Core APT Commands**
 
@@ -298,7 +302,8 @@ Repositories are online "warehouses" containing thousands of software packages a
 **Adding Repositories (PPA)**
 
 Personal Package Archives (PPAs) allow developers to distribute cutting-edge software outside of official repositories. Adding a PPA updates your `sources.list` file.
-- **Warning:** PPAs are personal and unverified by the official Linux distribution. Ensure the source is trustworthy before adding it.
+> [!WARNING]
+> PPAs are personal and unverified by the official Linux distribution. Ensure the source is trustworthy before adding it.
 
 **4. Alternative Installation Methods**
 
@@ -459,6 +464,9 @@ When managing users and groups, Linux distributions typically offer two variants
 
 - **`usermod -g <group_name> <username>`:** Reassigns the user's **Primary** group ID.
 - **`usermod -G <group1,group2> <username>`:** Assigns the user to a list of **Secondary** groups. *Warning: This operation drops all existing secondary group memberships and strictly overwrites them with the provided list.*
+- **`usermod -G <group1,group2> <username>`:** Assigns the user to a list of **Secondary** groups.
+> [!CAUTION]
+> This operation drops all existing secondary group memberships and strictly overwrites them with the provided list.
 - **`usermod -aG <group_name> <username>`:** Appends the user to a new **Secondary** group while preserving all existing secondary group memberships.
 - **`groups <username>`:** Outputs the complete list of groups (Primary and Secondary) associated with the target user.
 - **`useradd -g <group_name> <username>`:** Combines user creation and primary group assignment into a single operation, bypassing the default behavior of generating a matching user-group name.
@@ -480,7 +488,7 @@ In Linux, every file and directory is governed by three levels of ownership and 
 **Ownership Levels:**
 
 - **User (u):** The specific user account that owns the file (typically the creator).
-- **Group (g):** The primary group tied to the file.
+- **Group (g):** The group that owns the file.
 - **Other (o):** All other authenticated users on the system not covered by the User or Group.
 - **All (a):** A selector that targets User, Group, and Other simultaneously.
 
@@ -499,7 +507,8 @@ When listing files, the **OS** outputs a 10-character string (e.g., `-rwxr-xr--`
 - **Characters 5-7:** Group permissions block.
 - **Characters 8-10:** Other permissions block.
 
-Note: A dash (`-`) inside a permission block means that specific permission is revoked or unassigned.
+> [!NOTE]
+> A dash (`-`) inside a permission block means that specific permission is revoked or unassigned.
 
 **3. Command Reference**
 
@@ -576,7 +585,7 @@ Piping uses the pipe character (`|`) to pass the **Standard Output** (**stdout**
 
 Redirection uses the greater-than characters (`>` or `>>`) to funnel the **Standard Output** (**stdout**) of a command directly into a file instead of passing it to another command or printing it to the terminal.
 
-**CCommand Example:**
+**Command Example:**
 
 - **`history | grep sudo > sudo_commands.txt`:** Filters the command history for "sudo" and redirects that output to create a new file named `sudo_commands.txt`. If the file already exists, this single `>` operator will completely overwrite its previous contents.
 - **`cat sudo_commands.txt > sudo_and_remove_commands.txt`:** Reads the contents of one file and completely overwrites (or creates) the target file with that exact data.
@@ -592,14 +601,14 @@ Sequential execution uses the semicolon (`;`) to run multiple, independent comma
 
 ---
 
-### Shell Scripting Part 1 - Intro to Shell Scripting
+### Shell Scripting - Part 1 (Intro to Shell Scripting)
 
 - [x] Watched video
 - [x] Demo executed
 
-**BASH SCRIPTING BASICS: TECHNICAL REFERENCE**
+**Bash Scripting Basics: Technical Reference**
 
-**1. SHELL AND BASH FUNDAMENTALS**
+**1. Shell and Bash Fundamentals**
 
 A shell is a command-line interpreter that acts as the interface between the user and the operating system kernel. It translates human-readable commands into instructions the kernel can execute.
 
@@ -610,7 +619,7 @@ When repetitive administrative tasks (e.g., configuring servers, managing users,
 - **Bourne Shell (sh):** The original standard shell for Unix-like systems. Located at `/bin/sh`. It is highly portable but lacks advanced features.
 - **Bourne Again Shell (bash):** An improved, feature-rich superset of the Bourne shell. It is the default shell for most modern Linux distributions. Located at `/bin/bash`.
 
-**2. THE SHEBANG LINE**
+**2. The Shebang Line**
 
 Since multiple shell programs can exist on a single system, the operating system requires explicit instruction on which interpreter to use when executing a script. This is handled by the "shebang" line.
 
@@ -621,7 +630,7 @@ The shebang must be the absolute first line of the script. It consists of a shar
 - **`#!/bin/bash`:** Declares that the script must be interpreted using the Bash program.
 - **`#!/bin/sh`:** Declares that the script must be interpreted using the standard Bourne shell program.
 
-**3. SCRIPT EXECUTION WORKFLOW**
+**3. Script Execution Workflow**
 
 **Step 1: Create the script**
 
@@ -642,12 +651,12 @@ Once permissions are granted, the script can be executed using either the univer
 
 ---
 
-### Shell Scripting Part 2 - Basic Concepts & Syntax
+### Shell Scripting - Part 2 (Basic Concepts & Syntax)
 
 - [ ] Watched video
 - [ ] Demo executed
 
-### Shell Scripting Part 3 - Basic Concepts & Syntax
+### Shell Scripting - Part 3 (Basic Concepts & Syntax)
 
 - [ ] Watched video
 - [ ] Demo executed
@@ -670,4 +679,3 @@ Once permissions are granted, the script can be executed using either the univer
   - [ ] Copy Bash Script via SCP
   - [ ] Execute Bash Script on the remote server
   - [ ] Don’t forget to delete Droplet when you are done!
-
