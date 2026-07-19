@@ -653,8 +653,189 @@ Once permissions are granted, the script can be executed using either the univer
 
 ### Shell Scripting - Part 2 (Basic Concepts & Syntax)
 
-- [ ] Watched video
-- [ ] Demo executed
+- [x] Watched video
+- [x] Demo executed
+
+**Bash Variables, Conditionals, Parameters, and Loops: Technical Reference**
+
+**1. Variables and Command Substitution**
+
+Variables store reusable values. Assign values with `=` and reference them by prefixing the variable name with `$`. Variable assignments must not contain spaces around `=`.
+
+```bash
+file_name="config.yaml"
+
+echo "Using file $file_name to configure the application"
+```
+
+Bash supports `snake_case` and camel case variable names. Consistent `snake_case` naming improves script readability.
+
+Command substitution uses `$(COMMAND)` to capture a command's standard output in a variable.
+
+```bash
+config_files=$(ls config)
+
+echo "Configuration files: $config_files"
+```
+
+> [!WARNING]
+> A failed command substitution can print an error to standard error while assigning empty or incomplete output to the variable. Validate environmental dependencies before using the result.
+
+**2. Conditional Statements**
+
+Conditional statements execute different command blocks according to whether a test succeeds.
+
+```bash
+if [ -d config ]
+then
+  echo "Reading configuration directory contents"
+else
+  echo "Configuration directory not found; creating it"
+  mkdir config
+fi
+```
+
+The syntax consists of:
+
+- `if`: starts the conditional and defines its first test
+- `[ CONDITION ]`: evaluates the condition; spaces inside the brackets are required
+- `then`: starts the commands executed when the condition succeeds
+- `elif`: evaluates an additional condition when previous tests fail
+- `else`: defines the fallback command block
+- `fi`: closes the conditional statement
+
+**File Conditions**
+
+- `-d PATH`: succeeds when the path is a directory
+- `-f PATH`: succeeds when the path is a regular file
+- `-r PATH`: succeeds when the path is readable
+- `-w PATH`: succeeds when the path is writable
+- `-x PATH`: succeeds when the path is executable
+- `-s PATH`: succeeds when the file exists and has a non-zero size
+
+File conditions help scripts validate unknown environments before reading, modifying, executing, or overwriting resources.
+
+**Numeric Comparisons**
+
+Numeric tests use dedicated comparison operators inside `[ ]`.
+
+- `-eq`: equal
+- `-ne`: not equal
+- `-lt`: less than
+- `-le`: less than or equal
+- `-gt`: greater than
+- `-ge`: greater than or equal
+
+```bash
+if [ "$file_count" -gt 10 ]
+then
+  echo "The file count exceeds the accepted value"
+fi
+```
+
+These operators can validate values such as file counts, process counts, file sizes, or port numbers.
+
+**String Comparisons**
+
+Use `=` for POSIX-compatible equality checks or `==` for Bash-specific equality checks. Quote variable expansions when using single square brackets.
+
+```bash
+if [ "$user_group" = "nana" ]
+then
+  echo "Running standard group tasks"
+elif [ "$user_group" = "admin" ]
+then
+  echo "Running administrative tasks"
+else
+  echo "Unsupported user group"
+fi
+```
+
+String conditions can also determine whether a value is empty or contains a substring.
+
+**3. Script Parameters**
+
+Arguments supplied after a script name are available through positional parameter variables.
+
+```bash
+config_dir=$1
+user_group=$2
+```
+
+The following execution assigns `config` to `$1` and `admin` to `$2`.
+
+```bash
+./setup.sh config admin
+```
+
+Special parameter variables include:
+
+- `$1`, `$2`, and subsequent numbers: individual positional parameters
+- `$*`: all provided parameters
+- `$#`: number of provided parameters
+
+```bash
+echo "Configuration directory: $1"
+echo "User group: $2"
+echo "All parameters: $*"
+echo "Parameter count: $#"
+```
+
+**4. For Loops**
+
+A `for` loop processes each item in a list and executes the `do` block once per item.
+
+```bash
+for param in $*
+do
+  echo "$param"
+done
+```
+
+The loop assigns each supplied parameter to `param` sequentially and terminates after processing the complete list.
+
+**5. While Loops**
+
+A `while` loop repeatedly executes commands while its condition succeeds. It is suitable for polling services, monitoring endpoints, or waiting for an operation to complete.
+
+```bash
+while [ true ]
+do
+  # Repeated logic
+
+  if [ "$user_input" = "q" ]
+  then
+    break
+  fi
+done
+```
+
+- `while`: defines the continuation condition
+- `do`: starts the repeated command block
+- `done`: closes the loop
+- `break`: exits the active loop immediately
+
+> [!WARNING]
+> A condition that always succeeds creates an indefinite loop. The loop must provide a reachable `break` condition to terminate safely.
+
+**6. Double Square Brackets**
+
+Bash provides `[[ CONDITION ]]` as an extended alternative to `[ CONDITION ]`.
+
+```bash
+if [[ $user_group == "admin" ]]
+then
+  echo "Running administrative tasks"
+fi
+```
+
+Double square brackets provide additional Bash-specific conditional features and reduce some variable-quoting requirements. They are not POSIX-compatible and should only be used when the script explicitly targets Bash.
+
+**7. Tool Selection**
+
+Bash is effective for shell-level automation and DevOps workflows that directly coordinate operating-system commands. Python or Ansible may provide clearer syntax for larger programs, complex logic, or extensive configuration management.
+
+---
 
 ### Shell Scripting - Part 3 (Basic Concepts & Syntax)
 
